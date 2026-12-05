@@ -10,6 +10,8 @@
     };
   };
 
+  programs.dux-files.enable = true;
+
   # Search functionality within dank launcher
   programs.dux-search.enable = true;
 
