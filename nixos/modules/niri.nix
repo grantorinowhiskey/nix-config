@@ -10,6 +10,13 @@
       compositor = {
         name = "niri";
         customConfig = ''
+          output "eDP-1" {
+              scale 1
+          }
+          cursor {
+              xcursor-theme "Adwaita"
+              xcursor-size 24
+          }
           input {
               keyboard {
                   xkb {
@@ -48,8 +55,14 @@
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
 
+  environment.sessionVariables = {
+    XCURSOR_THEME = "Adwaita";
+    XCURSOR_SIZE = "24";
+  };
+
   environment.systemPackages = with pkgs; [
     adw-gtk3
+    adwaita-icon-theme
     xwayland-satellite
   ];
 
