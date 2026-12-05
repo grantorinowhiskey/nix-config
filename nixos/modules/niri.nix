@@ -63,6 +63,9 @@
   environment.systemPackages = with pkgs; [
     adw-gtk3
     adwaita-icon-theme
+    loupe
+    papers
+    snapshot
     xwayland-satellite
   ];
 
