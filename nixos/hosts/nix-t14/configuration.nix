@@ -126,7 +126,6 @@
     element-desktop
     ff2mpv
     ffmpeg-full
-    gdm-settings
     ghostty
     git
     gnupg1

@@ -3,6 +3,29 @@
 {
   programs.niri.enable = true;
 
+  services.displayManager = {
+    defaultSession = "niri";
+    dux-greeter = {
+      enable = true;
+      compositor = {
+        name = "niri";
+        customConfig = ''
+          input {
+              keyboard {
+                  xkb {
+                      layout "se"
+                  }
+              }
+          }
+        '';
+      };
+      configHome = "/home/jt";
+    };
+  };
+
+  # System keyboard layout, including the login screen.
+  services.xserver.xkb.layout = "se";
+
   programs.dux-shell = {
     enable = true;
     plugins = {
@@ -15,18 +38,21 @@
   # Search functionality within dank launcher
   programs.dux-search.enable = true;
 
-  # Other necessities
-  security.polkit.enable = true; # polkit
-  services.gnome.gnome-keyring.enable = true; # secret service
+  # Desktop services previously enabled by the GNOME module.
+  hardware.bluetooth.enable = true;
+  services.upower.enable = true;
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+  security.rtkit.enable = true;
 
-  # programs.waybar.enable = true; # top bar - disabled because of double waybars
+  security.polkit.enable = true;
+  services.gnome.gnome-keyring.enable = true;
 
   environment.systemPackages = with pkgs; [
+    adw-gtk3
     xwayland-satellite
   ];
 
   # To get rid of annoying pop-up when launching the shell
   i18n.inputMethod.enable = false;
-
-
 }
