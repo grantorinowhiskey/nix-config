@@ -16,20 +16,10 @@
   # Other necessities
   security.polkit.enable = true; # polkit
   services.gnome.gnome-keyring.enable = true; # secret service
-  security.pam.services.swaylock = { };
 
   # programs.waybar.enable = true; # top bar - disabled because of double waybars
 
   environment.systemPackages = with pkgs; [
-    adw-bluetooth
-    awww
-    brightnessctl
-    fuzzel
-    mako
-    sunsetr
-    swayidle
-    swaylock
-    waypaper
     xwayland-satellite
   ];
 
