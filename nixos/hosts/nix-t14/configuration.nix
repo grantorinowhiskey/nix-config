@@ -91,6 +91,7 @@
       "networkmanager"
       "wheel"
       "libvirtd"
+      "dialout"
     ];
     packages = with pkgs; [
       firefox
