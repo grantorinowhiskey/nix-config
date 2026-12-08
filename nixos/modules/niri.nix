@@ -10,6 +10,9 @@
       compositor = {
         name = "niri";
         customConfig = ''
+          hotkey-overlay {
+              skip-at-startup
+          }
           output "eDP-1" {
               scale 1
           }
