@@ -252,10 +252,8 @@
     80
     81
     443
-    8384
     8443
     8080
-    45876
   ];
   networking.firewall.allowedUDPPorts = [
     3478
