@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     ./backups.nix
     ./zfs-monitoring.nix
+    ./firewall.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -229,38 +230,6 @@
   };
   systemd.services.tailscaled.environment.TS_SSH_DISABLE_FORWARDING = "1";
 
-  # # Syncthing
-  # services.syncthing = {
-  #   enable = true;
-  #   openDefaultPorts = true;
-  #   guiAddress = "0.0.0.0:8384";
-  #   user = "jt";
-  #   dataDir = "/home/jt/appdata/syncthing/data";    # Default folder for new synced folders
-  #   configDir = "/home/jt/appdata/syncthing/config";   # Folder for Syncthing's settings and keys
-  #   overrideDevices = true;     # overrides any devices added or deleted through the WebUI
-  #   overrideFolders = false;     # overrides any folders added or deleted through the WebUI
-  #   settings = {
-  #     devices = {
-  #       "desktop-archlinux" = { id = "U2F6OP4-NGOV7GX-MN7B7OL-JQRXOEX-RDXS2GB-BMG3YLV-6IYXHB4-J4PFCAR"; };
-  #       "nix-t14" = { id = "YKHASS6-6PSNFQA-WFW7HEW-2FNNQF7-3RSJW5Y-44HTDIR-37BTQMU-C3SJGQZ"; };
-  #     };
-  #   };
-  # };
-
-  # firwall
-  networking.firewall.allowedTCPPorts = [
-    80
-    81
-    443
-    8443
-    8080
-  ];
-  networking.firewall.allowedUDPPorts = [
-    3478
-    10001
-  ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
   # and migrated your data accordingly.
