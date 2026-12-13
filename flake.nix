@@ -19,6 +19,17 @@
     ...
   } @ inputs: {
     nixosConfigurations = {
+      nix-desktop = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+
+        modules = [
+          inputs.dms-plugin-registry.nixosModules.default
+          ./nixos/hosts/nix-desktop/configuration.nix
+          ./nixos/modules/niri.nix
+          ./nixos/modules/gaming.nix
+        ];
+      };
+
       nix-t14 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         
