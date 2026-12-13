@@ -38,6 +38,7 @@
     firefox
     ghostty
     git
+    home-manager
   ];
 
   services.openssh = {
