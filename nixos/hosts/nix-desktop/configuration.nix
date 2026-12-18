@@ -57,6 +57,13 @@
     settings.PermitRootLogin = "yes";
   };
 
+
+  # tailscale
+  services.tailscale = {
+    enable = true;
+  };
+
+  
   # Workaround to get fish as the default interactive shell, and still using bash # Trying out with home-manager
   # as the system-shell
   # programs.bash = {
