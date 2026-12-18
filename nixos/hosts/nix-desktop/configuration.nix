@@ -39,6 +39,7 @@
     ghostty
     git
     home-manager
+    obsidian
   ];
 
   services.openssh = {
