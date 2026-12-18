@@ -25,6 +25,13 @@
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Garbage collection
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
   hardware.graphics.enable = true;
   security.rtkit.enable = true;
   services.pipewire = {
