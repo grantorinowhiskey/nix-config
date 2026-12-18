@@ -9,6 +9,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # zram
+  zramSwap.enable = true;
+
   networking.hostName = "nix-desktop";
   networking.networkmanager.enable = true;
 
