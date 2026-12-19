@@ -64,6 +64,30 @@
   };
 
   
+  # davfs2 for tailscale webdav-share
+  services.davfs2 = {
+    enable = true;
+    settings.globalSection = {
+      ask_auth = false;
+      use_locks = false;
+    };
+  };
+
+  # auto-mounting of taildrive
+  fileSystems."/mnt/taildrive" = {
+    device = "http://100.100.100.100:8080";
+    fsType = "davfs";
+    options = [
+      "noauto"
+      "x-systemd.automount"
+      "_netdev"
+      "nofail"
+      "uid=1000"
+      "gid=100"
+    ];
+  };
+
+  
   # Workaround to get fish as the default interactive shell, and still using bash # Trying out with home-manager
   # as the system-shell
   # programs.bash = {
