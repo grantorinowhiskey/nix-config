@@ -134,5 +134,8 @@ in
     datasets."tank/backups" = {
       useTemplate = [ "backup" ];
     };
+    datasets."tank/bilder" = {
+      useTemplate = [ "backup" ];
+    };
   };
 }
