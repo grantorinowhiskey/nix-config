@@ -1,6 +1,17 @@
-{ pkgs, ... }:
+{ pkgs, libinputNixpkgs, ... }:
 
+let
+  # libinput 1.33.0 aborts niri via an assertion in tp_tap_handle_state
+  # (libinput bug). Pin to the 1.31.3 package from the older nixpkgs revision.
+  pinnedLibinput = libinputNixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.libinput;
+in
 {
+  nixpkgs.overlays = [
+    (final: prev: {
+      libinput = pinnedLibinput;
+    })
+  ];
+
   programs.niri.enable = true;
 
   services.displayManager = {
