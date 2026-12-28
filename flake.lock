@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798430812,
-        "narHash": "sha256-pXZnWYKz50qi+Xt0dO3tJPzSvhGbp4NiSt0pl737Fy0=",
+        "lastModified": 1798472646,
+        "narHash": "sha256-noQgAi4PapYx+bCnLClxupOzmxa4e6smUyaN1v6uPMA=",
         "owner": "AvengeMedia",
         "repo": "dms-plugin-registry",
-        "rev": "d6d4217ebdad33c48ce960a1476fc4f2b38cfcc5",
+        "rev": "78c8db19acf97166ab16a69b2ce226c24673f286",
         "type": "github"
       },
       "original": {
