@@ -31,6 +31,10 @@
       };
       configHome = "/home/jt";
     };
+    autoLogin = {
+      enable = true;
+      user = "jt";
+    };
   };
 
   # System keyboard layout, including the login screen.
@@ -68,6 +72,7 @@
     adwaita-icon-theme
     loupe
     papers
+    papirus-icon-theme
     snapshot
     xwayland-satellite
   ];
