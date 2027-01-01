@@ -46,11 +46,13 @@
   };
 
   environment.systemPackages = with pkgs; [
+    age
     firefox
     ghostty
     git
     home-manager
     obsidian
+    sops
   ];
 
   services.openssh = {
