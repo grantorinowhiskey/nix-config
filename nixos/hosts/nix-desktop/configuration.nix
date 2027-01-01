@@ -87,10 +87,10 @@
     ];
   };
 
-  
-
   programs.fish.enable = true;
   
+  # managing power profiles
+  services.tuned.enable = true;
 
   # Preserve the version from the original installation.
   system.stateVersion = "26.11";
